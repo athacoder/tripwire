@@ -12,6 +12,10 @@ confidence interval and one of four verdicts.
 Everything runs locally against open models through [Ollama](https://ollama.com). No API
 key is needed.
 
+**[Live demo](https://athacoder.github.io/tripwire/)**: twelve real gate reports from the benchmark's
+stored runs (six regressions blocked, harmless changes passed), built by
+`scripts/build_site.py` with no model calls.
+
 ## What a blocked change looks like
 
 Removing the few-shot examples from the Banking77 prompt, gated against the previous
