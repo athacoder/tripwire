@@ -3,7 +3,7 @@ name: pages
 on:
   push:
     branches: [main]
-    paths: ["src/**", "scripts/build_site.py", "demo/**", "experiments/**", ".github/workflows/pages.yml"]
+    paths: ["demo/site/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:
@@ -20,16 +20,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.13"
-      - run: python -m pip install -e .
-      # Reports come from the packed demo database; no model is called.
-      - run: python scripts/build_site.py site
+      # Built locally by scripts/build_site.py (it needs the Ollama server for model digests).
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: site
+          path: demo/site
   deploy:
     needs: build
     runs-on: ubuntu-latest

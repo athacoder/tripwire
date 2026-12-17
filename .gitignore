@@ -21,5 +21,3 @@ dist/
 .vscode/
 .idea/
 
-# built by scripts/build_site.py, deployed by the pages workflow
-site/

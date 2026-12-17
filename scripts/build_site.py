@@ -1,9 +1,10 @@
 """Builds the static demo site: real gate reports from the benchmark's stored runs.
 
-Every page is produced by `tripwire compare ... --out` over the packed demo database, so
-nothing on the site is hand-written except the index text. No model is called.
+Every page is produced by `tripwire compare ... --out` from samples already in the
+database; no answer is generated. Resolving a suite still asks the Ollama server for the
+model digest, so run this on the machine that holds the models and commit the output:
 
-    python scripts/build_site.py site
+    python scripts/build_site.py demo/site
 """
 
 import gzip
@@ -128,4 +129,4 @@ def _verdict(page: Path) -> str:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main(Path(sys.argv[1] if len(sys.argv) > 1 else "site")))
+    raise SystemExit(main(Path(sys.argv[1] if len(sys.argv) > 1 else "demo/site")))

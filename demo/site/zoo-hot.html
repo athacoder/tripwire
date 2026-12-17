@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tripwire: PASS · zoo-baseline → zoo-hot</title>
+<style>
+:root { color-scheme: light dark; --ink: #1c1c1a; --soft: #5b5a55; --line: #dddcd5;
+  --wash: #f1f0eb; --page: #fcfcfb; }
+@media (prefers-color-scheme: dark) {
+  :root { --ink: #f2f1ec; --soft: #b5b4ab; --line: #3a3a37; --wash: #2a2a28; --page: #1a1a19; }
+}
+body { font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink);
+  background: var(--page); max-width: 1100px; margin: 2rem auto; padding: 0 1rem; }
+h2 { font-size: 1.35rem; margin: 0 0 .5rem; }
+h3 { font-size: 1.05rem; margin: 1.75rem 0 .5rem; }
+p { margin: .5rem 0; }
+table { display: block; overflow-x: auto; border-collapse: collapse; margin: .5rem 0 1rem;
+  font-size: 14px; }
+th, td { text-align: left; padding: .35rem .6rem; border-bottom: 1px solid var(--line);
+  vertical-align: top; }
+th { color: var(--soft); font-weight: 600; white-space: nowrap; }
+code { background: var(--wash); padding: .1rem .3rem; border-radius: 3px; font-size: .92em; }
+a { color: inherit; }
+</style>
+</head>
+<body>
+<h2>Tripwire: PASS · <code>zoo-baseline → zoo-hot</code></h2>
+<p><strong>PASS</strong>: any drop is confidently smaller than the margin.</p>
+<p>base <code>7de72509bb6a42ac</code> → head <code>ef80216035d8dc6b</code></p>
+<table><thead><tr><th>metric</th><th>base</th><th>head</th><th>Δ</th><th>90% interval</th><th>p</th></tr></thead><tbody><tr><td>exact.pass</td><td>0.604</td><td>0.605</td><td>+0.001</td><td>[-0.002, +0.003]</td><td>0.9882</td></tr></tbody></table>
+<p>margin 0.030 · α 0.05 · paired on 1500 of 1500 cases · McNemar p 1.0000</p>
+<h3>Slices</h3>
+<table><thead><tr><th>slice</th><th>n</th><th>Δ</th><th>interval</th><th>p (FDR)</th><th></th></tr></thead><tbody><tr><td>group:account</td><td>72</td><td>-0.014</td><td>[-0.056, +0.000]</td><td>1.000</td><td></td></tr><tr><td>group:exchange</td><td>140</td><td>-0.007</td><td>[-0.029, +0.000]</td><td>1.000</td><td></td></tr><tr><td>len:short</td><td>524</td><td>-0.004</td><td>[-0.011, +0.000]</td><td>1.000</td><td></td></tr><tr><td>group:identity</td><td>140</td><td>+0.000</td><td>[-0.014, +0.014]</td><td>1.000</td><td></td></tr><tr><td>group:payments</td><td>240</td><td>+0.000</td><td>[+0.000, +0.000]</td><td>1.000</td><td></td></tr><tr><td>group:transfers</td><td>235</td><td>+0.000</td><td>[+0.000, +0.000]</td><td>1.000</td><td></td></tr><tr><td>len:long</td><td>407</td><td>+0.002</td><td>[-0.002, +0.010]</td><td>1.000</td><td></td></tr><tr><td>group:cards</td><td>329</td><td>+0.003</td><td>[+0.000, +0.012]</td><td>1.000</td><td></td></tr><tr><td>len:medium</td><td>569</td><td>+0.004</td><td>[+0.000, +0.011]</td><td>1.000</td><td></td></tr><tr><td>group:top_ups</td><td>187</td><td>+0.005</td><td>[+0.000, +0.021]</td><td>1.000</td><td></td></tr><tr><td>group:cash</td><td>157</td><td>+0.006</td><td>[+0.000, +0.025]</td><td>1.000</td><td></td></tr></tbody></table>
+<p>77 smaller slices have too few cases to judge.</p>
+<h3>Flips</h3>
+<p>3 broke · 4 fixed · 0 flaky on base · 903 stable pass · 590 stable fail</p>
+<p><strong>Broke</strong> (top 3 of 3)</p>
+<table><thead><tr><th>input</th><th>expected</th><th>base said</th><th>head said</th></tr></thead><tbody><tr><td>I bought something while traveling, and the exchange rate was wrong.</td><td>card_payment_wrong_exchange_rate</td><td>card_payment_wrong_exchange_rate</td><td>exchange_rate</td></tr><tr><td>Why is identity verification mandatory?</td><td>why_verify_identity</td><td>why_verify_identity</td><td>verify_my_identity</td></tr><tr><td>In what countries do you do business?</td><td>country_support</td><td>country_support</td><td>supported_cards_and_currencies</td></tr></tbody></table>
+<p><strong>Fixed</strong> (top 4 of 4)</p>
+<table><thead><tr><th>input</th><th>expected</th><th>base said</th><th>head said</th></tr></thead><tbody><tr><td>I think I lost my phone.  Is there a way to prevent anyone from getting into my account on it?</td><td>lost_or_stolen_phone</td><td>compromised_card</td><td>lost_or_stolen_phone</td></tr><tr><td>I have a cash withdrawal in my statement. Why is that?</td><td>cash_withdrawal_not_recognised</td><td>wrong_amount_of_cash_received</td><td>cash_withdrawal_not_recognised</td></tr><tr><td>Is there an additional charge for topping up using a European card?</td><td>top_up_by_card_charge</td><td>extra_charge_on_statement</td><td>top_up_by_card_charge</td></tr><tr><td>Can you send me a Mastercard, instead of a Visa?</td><td>visa_or_mastercard</td><td>supported_cards_and_currencies</td><td>visa_or_mastercard</td></tr></tbody></table>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tripwire: statistical regression gate for LLM apps</title>
+<style>
+:root { color-scheme: light dark; }
+body { font: 15px/1.55 system-ui, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+table { border-collapse: collapse; width: 100%; }
+td, th { border-bottom: 1px solid #8884; padding: 5px 6px; text-align: left; }
+.v { font-weight: 600; white-space: nowrap; } .v-regressed { color: #c2410c; }
+.v-pass, .v-improved { color: #15803d; } img { max-width: 100%; background: #fff; }
+code { font-size: .9em; }
+</style></head><body>
+<h1>Tripwire</h1>
+<p>A statistical regression gate for LLM systems. It runs the old and the new version of a
+prompt or pipeline on the same cases and blocks the change only when the new one is
+measurably worse, with a confidence interval instead of a fixed threshold.
+Source: <a href="https://github.com/athacoder/tripwire">github.com/athacoder/tripwire</a>.</p>
+
+<h2>Real gate reports</h2>
+<p>Each row is a deliberate change to a Banking77 intent classifier (<code>gemma3:4b</code>
+on Ollama), compared with the unchanged baseline on the same 1,500 cases. The reports are the
+tool's own HTML output from stored runs; nothing here was edited by hand.</p>
+<table><tr><th>Change</th><th>Verdict</th><th></th></tr><tr><td>Removed the few-shot examples from the prompt</td><td class="v v-regressed">REGRESSED</td><td><a href="zoo-no-examples.html">report</a></td></tr><tr><td>Added so many examples that the prompt overflows the context window</td><td class="v v-regressed">REGRESSED</td><td><a href="zoo-more-examples-overflow.html">report</a></td></tr><tr><td>Cut the input text to its first 25%</td><td class="v v-regressed">REGRESSED</td><td><a href="zoo-truncate-25.html">report</a></td></tr><tr><td>Removed 5 intents from the label list</td><td class="v v-regressed">REGRESSED</td><td><a href="zoo-drop-5-intents.html">report</a></td></tr><tr><td>Mislabelled 16 of the few-shot examples</td><td class="v v-regressed">REGRESSED</td><td><a href="zoo-mislabelled-16.html">report</a></td></tr><tr><td>Swapped gemma3:4b for the smaller gemma3:1b</td><td class="v v-regressed">REGRESSED</td><td><a href="swap-gemma-1b.html">report</a></td></tr><tr><td>Swapped gemma3:4b for qwen2.5:7b</td><td class="v v-pass">PASS</td><td><a href="swap-qwen.html">report</a></td></tr><tr><td>Changed whitespace only (should change nothing)</td><td class="v v-pass">PASS</td><td><a href="zoo-whitespace.html">report</a></td></tr><tr><td>Added a meaningless salt to the prompt (should change nothing)</td><td class="v v-pass">PASS</td><td><a href="zoo-salt.html">report</a></td></tr><tr><td>Raised sampling temperature</td><td class="v v-pass">PASS</td><td><a href="zoo-hot.html">report</a></td></tr><tr><td>Shuffled the order of the label list</td><td class="v v-improved">IMPROVED</td><td><a href="zoo-reorder-labels.html">report</a></td></tr><tr><td>Added a polite preamble to the instructions</td><td class="v v-pass">PASS</td><td><a href="zoo-polite-preamble.html">report</a></td></tr></table>
+
+<h2>How good is the gate?</h2>
+<p>Replayed 1,000 times per change on random draws: at 700 cases it called 99% of real
+regressions beyond the margin <code>REGRESSED</code>, with 3% false alarms on changes that
+did nothing. A fixed "any drop" threshold blocked 23 to 26% of those harmless changes.
+Method and every table: <a href="https://github.com/athacoder/tripwire/blob/main/docs/benchmark.md">docs/benchmark.md</a>.</p>
+<img src="dose_response.svg" alt="Share of gates that say REGRESSED, by the true size of the change">
+</body></html>

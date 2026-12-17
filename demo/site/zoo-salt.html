@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tripwire: PASS · zoo-baseline → zoo-salt</title>
+<style>
+:root { color-scheme: light dark; --ink: #1c1c1a; --soft: #5b5a55; --line: #dddcd5;
+  --wash: #f1f0eb; --page: #fcfcfb; }
+@media (prefers-color-scheme: dark) {
+  :root { --ink: #f2f1ec; --soft: #b5b4ab; --line: #3a3a37; --wash: #2a2a28; --page: #1a1a19; }
+}
+body { font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink);
+  background: var(--page); max-width: 1100px; margin: 2rem auto; padding: 0 1rem; }
+h2 { font-size: 1.35rem; margin: 0 0 .5rem; }
+h3 { font-size: 1.05rem; margin: 1.75rem 0 .5rem; }
+p { margin: .5rem 0; }
+table { display: block; overflow-x: auto; border-collapse: collapse; margin: .5rem 0 1rem;
+  font-size: 14px; }
+th, td { text-align: left; padding: .35rem .6rem; border-bottom: 1px solid var(--line);
+  vertical-align: top; }
+th { color: var(--soft); font-weight: 600; white-space: nowrap; }
+code { background: var(--wash); padding: .1rem .3rem; border-radius: 3px; font-size: .92em; }
+a { color: inherit; }
+</style>
+</head>
+<body>
+<h2>Tripwire: PASS · <code>zoo-baseline → zoo-salt</code></h2>
+<p><strong>PASS</strong>: any drop is confidently smaller than the margin.</p>
+<p>base <code>7de72509bb6a42ac</code> → head <code>3b4e3611785c3c59</code></p>
+<table><thead><tr><th>metric</th><th>base</th><th>head</th><th>Δ</th><th>90% interval</th><th>p</th></tr></thead><tbody><tr><td>exact.pass</td><td>0.604</td><td>0.602</td><td>-0.002</td><td>[-0.008, +0.004]</td><td>0.7074</td></tr></tbody></table>
+<p>margin 0.030 · α 0.05 · paired on 1500 of 1500 cases · McNemar p 0.7111</p>
+<h3>Slices</h3>
+<table><thead><tr><th>slice</th><th>n</th><th>Δ</th><th>interval</th><th>p (FDR)</th><th></th></tr></thead><tbody><tr><td>group:identity</td><td>140</td><td>-0.021</td><td>[-0.050, +0.000]</td><td>1.000</td><td></td></tr><tr><td>group:exchange</td><td>140</td><td>-0.014</td><td>[-0.043, +0.007]</td><td>1.000</td><td></td></tr><tr><td>len:medium</td><td>569</td><td>-0.007</td><td>[-0.018, +0.002]</td><td>1.000</td><td></td></tr><tr><td>group:top_ups</td><td>187</td><td>-0.005</td><td>[-0.021, +0.000]</td><td>1.000</td><td></td></tr><tr><td>group:transfers</td><td>235</td><td>-0.004</td><td>[-0.018, +0.000]</td><td>1.000</td><td></td></tr><tr><td>group:account</td><td>72</td><td>+0.000</td><td>[+0.000, +0.000]</td><td>1.000</td><td></td></tr><tr><td>group:payments</td><td>240</td><td>+0.000</td><td>[-0.013, +0.013]</td><td>1.000</td><td></td></tr><tr><td>len:short</td><td>524</td><td>+0.000</td><td>[-0.010, +0.010]</td><td>1.000</td><td></td></tr><tr><td>len:long</td><td>407</td><td>+0.002</td><td>[-0.007, +0.012]</td><td>1.000</td><td></td></tr><tr><td>group:cards</td><td>329</td><td>+0.003</td><td>[-0.012, +0.018]</td><td>1.000</td><td></td></tr><tr><td>group:cash</td><td>157</td><td>+0.019</td><td>[+0.000, +0.045]</td><td>1.000</td><td></td></tr></tbody></table>
+<p>77 smaller slices have too few cases to judge.</p>
+<h3>Flips</h3>
+<p>16 broke · 13 fixed · 0 flaky on base · 890 stable pass · 581 stable fail</p>
+<p><strong>Broke</strong> (top 16 of 16)</p>
+<table><thead><tr><th>input</th><th>expected</th><th>base said</th><th>head said</th></tr></thead><tbody><tr><td>Can I receive a refund for an item I purchased?</td><td>request_refund</td><td>request_refund</td><td>Refund_not_showing_up</td></tr><tr><td>My identity verification is not working.</td><td>unable_to_verify_identity</td><td>unable_to_verify_identity</td><td>verify_my_identity</td></tr><tr><td>My payment has been returned.</td><td>reverted_card_payment?</td><td>reverted_card_payment?</td><td>Refund_not_showing_up</td></tr><tr><td>Can I get my card fast tracked?</td><td>card_delivery_estimate</td><td>card_delivery_estimate</td><td>get_physical_card</td></tr><tr><td>My transfer didn&#x27;t work</td><td>failed_transfer</td><td>failed_transfer</td><td>pending_transfer</td></tr><tr><td>why are all my identity details required</td><td>why_verify_identity</td><td>why_verify_identity</td><td>verify_my_identity</td></tr><tr><td>The exchange rate that was applied for an international purchase was wrong.</td><td>card_payment_wrong_exchange_rate</td><td>card_payment_wrong_exchange_rate</td><td>exchange_rate</td></tr><tr><td>Reverted top up</td><td>top_up_reverted</td><td>top_up_reverted</td><td>verify_top_up</td></tr><tr><td>What are the steps I should take to recover my swallowed card?</td><td>card_swallowed</td><td>card_swallowed</td><td>lost_or_stolen_card</td></tr><tr><td>Can I see where my money is being transferred from?</td><td>verify_source_of_funds</td><td>verify_source_of_funds</td><td>transfer_timing</td></tr><tr><td>Why hasn&#x27;t my card been delivered?</td><td>card_arrival</td><td>card_arrival</td><td>card_delivery_estimate</td></tr><tr><td>I bought an item that I was charged a different exchange rate for.</td><td>card_payment_wrong_exchange_rate</td><td>card_payment_wrong_exchange_rate</td><td>exchange_rate</td></tr><tr><td>Why is it required to verify my identity?</td><td>why_verify_identity</td><td>why_verify_identity</td><td>verify_my_identity</td></tr><tr><td>Are there specific ATM&#x27;s I can use with this card?</td><td>atm_support</td><td>atm_support</td><td>card_acceptance</td></tr><tr><td>Can I get a new card with new expiration date in China?</td><td>card_about_to_expire</td><td>card_about_to_expire</td><td>card_delivery_estimate</td></tr><tr><td>Is American Express supported for adding funds?</td><td>supported_cards_and_currencies</td><td>supported_cards_and_currencies</td><td>card_linking</td></tr></tbody></table>
+<p><strong>Fixed</strong> (top 13 of 13)</p>
+<table><thead><tr><th>input</th><th>expected</th><th>base said</th><th>head said</th></tr></thead><tbody><tr><td>It doesn&#x27;t let me verify my identity.</td><td>unable_to_verify_identity</td><td>verify_my_identity</td><td>unable_to_verify_identity</td></tr><tr><td>I was using foreign currency at an ATM, but the rate was typed in wrong.</td><td>wrong_exchange_rate_for_cash_withdrawal</td><td>exchange_rate</td><td>wrong_exchange_rate_for_cash_withdrawal</td></tr><tr><td>How do you Top Up on the apple watch?</td><td>apple_pay_or_google_pay</td><td>top_up_by_card</td><td>apple_pay_or_google_pay</td></tr><tr><td>I got my American Express in Apple Pay, why is top up not working?</td><td>apple_pay_or_google_pay</td><td>card_linking</td><td>apple_pay_or_google_pay</td></tr><tr><td>There is an ATM withdrawl in the app I don&#x27;t recognize.</td><td>cash_withdrawal_not_recognised</td><td>card_payment_not_recognised</td><td>cash_withdrawal_not_recognised</td></tr><tr><td>The ATM keeps declining my Transaction . I tried two different ATMs already can you please check if everything is okay with my account?</td><td>declined_cash_withdrawal</td><td>card_not_working</td><td>declined_cash_withdrawal</td></tr><tr><td>I would like a second card.</td><td>getting_spare_card</td><td>get_physical_card</td><td>getting_spare_card</td></tr><tr><td>Why did you cancel my card payment?</td><td>reverted_card_payment?</td><td>declined_card_payment</td><td>reverted_card_payment?</td></tr><tr><td>Can you send me a Mastercard, instead of a Visa?</td><td>visa_or_mastercard</td><td>supported_cards_and_currencies</td><td>visa_or_mastercard</td></tr><tr><td>totally unacceptable.  I&#x27;m stranded with no cash because the ATM wouldn&#x27;t give me any money!</td><td>declined_cash_withdrawal</td><td>cash_withdrawal_not_recognised</td><td>declined_cash_withdrawal</td></tr><tr><td>Where&#x27;s my virtual card</td><td>getting_virtual_card</td><td>get_virtual_card</td><td>getting_virtual_card</td></tr><tr><td>There is a suspicious direct debit payment.</td><td>direct_debit_payment_not_recognised</td><td>compromised_card</td><td>direct_debit_payment_not_recognised</td></tr><tr><td>Why hasn&#x27;t my withdrawal shown on my statement?</td><td>pending_cash_withdrawal</td><td>balance_not_updated_after_cheque_or_cash_deposit</td><td>pending_cash_withdrawal</td></tr></tbody></table>
+</body>
+</html>

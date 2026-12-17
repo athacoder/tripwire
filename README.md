@@ -14,7 +14,7 @@ key is needed.
 
 **[Live demo](https://athacoder.github.io/tripwire/)**: twelve real gate reports from the benchmark's
 stored runs (six regressions blocked, harmless changes passed), built by
-`scripts/build_site.py` with no model calls.
+`scripts/build_site.py` from stored samples (no answers regenerated).
 
 ## What a blocked change looks like
 
