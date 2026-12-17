@@ -24,7 +24,10 @@ BASE = "zoo-baseline"
 # (head suite, what was changed); each is compared with BASE on the same 1,500 cases.
 CHANGES = [
     ("zoo-no-examples", "Removed the few-shot examples from the prompt"),
-    ("zoo-more-examples-overflow", "Added so many examples that the prompt overflows the context window"),
+    (
+        "zoo-more-examples-overflow",
+        "Added so many examples that the prompt overflows the context window",
+    ),
     ("zoo-truncate-25", "Cut the input text to its first 25%"),
     ("zoo-drop-5-intents", "Removed 5 intents from the label list"),
     ("zoo-mislabelled-16", "Mislabelled 16 of the few-shot examples"),
@@ -48,21 +51,38 @@ def main(out: Path) -> int:
     rows = []
     for head, change in CHANGES:
         page = out / f"{head}.html"
-        subprocess.run([sys.executable, "-c", "from tripwire.cli import app; app()", "compare", BASE, head,
-                        "-c", str(CONFIG), "--out", str(page)],
-                       capture_output=True, env=env, cwd=ROOT)  # exits 1 on REGRESSED by design
+        done = subprocess.run(
+            [
+                sys.executable,
+                "-c",
+                "from tripwire.cli import app; app()",
+                "compare",
+                BASE,
+                head,
+                "-c",
+                str(CONFIG),
+                "--out",
+                str(page),
+            ],
+            capture_output=True,
+            text=True,
+            env=env,
+            cwd=ROOT,
+        )  # exits 1 on REGRESSED by design
         if not page.exists():
-            raise SystemExit(f"no report for {head}")
+            raise SystemExit(f"no report for {head}:\n{done.stdout[-2000:]}\n{done.stderr[-2000:]}")
         rows.append((head, change, _verdict(page)))
 
     cells = "".join(
         f'<tr><td>{html.escape(change)}</td><td class="v v-{verdict.split()[0].lower()}">'
         f'{html.escape(verdict)}</td><td><a href="{head}.html">report</a></td></tr>'
-        for head, change, verdict in rows)
-    figure = (ROOT / "experiments" / "reports" / "dose_response.svg")
+        for head, change, verdict in rows
+    )
+    figure = ROOT / "experiments" / "reports" / "dose_response.svg"
     if figure.exists():
         shutil.copy(figure, out / "dose_response.svg")
-    (out / "index.html").write_text(f"""<!DOCTYPE html>
+    (out / "index.html").write_text(
+        f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tripwire: statistical regression gate for LLM apps</title>
@@ -94,7 +114,9 @@ did nothing. A fixed "any drop" threshold blocked 23 to 26% of those harmless ch
 Method and every table: <a href="https://github.com/athacoder/tripwire/blob/main/docs/benchmark.md">docs/benchmark.md</a>.</p>
 <img src="dose_response.svg" alt="Share of gates that say REGRESSED, by the true size of the change">
 </body></html>
-""", encoding="utf-8")
+""",
+        encoding="utf-8",
+    )
     print(json.dumps({"pages": len(rows), "out": str(out)}))
     return 0
 
